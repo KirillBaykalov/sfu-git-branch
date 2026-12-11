@@ -4,7 +4,7 @@ matrix: Matrix = None
 
 
 def main_menu():
-    global matrix 
+    global matrix
 
     while True:
         action = input("\n1. Ввод размера массива\n"
@@ -46,12 +46,17 @@ def main_menu():
 def input_array():
     global matrix
 
-    for i in range(matrix.height):
-        for j in range(matrix.width):
+    for line_index in range(matrix.height):
+        for column_index in range(matrix.width):
             while True:
                 try:
-                    num = int(input(f"{i+1} строчка, {j+1} столбец | Число: "))
-                    matrix.set_number(i, j, num)
+                    number = int(
+                        input(
+                            f"{line_index + 1} строчка, "
+                            f"{column_index + 1} столбец | Число: "
+                        )
+                    )
+                    matrix.set_number(line_index, column_index, number)
                     break
                 except (ValueError, IndexError) as e:
                     print(f"Ошибка: {e}")
@@ -59,7 +64,7 @@ def input_array():
 
 def create_menu():
     global matrix
-    
+
     while True:
         action = input("\nСоздание массива\n"
                        "1. Вручную\n"
@@ -84,25 +89,29 @@ def functions_menu():
     while True:
         action = input("\nВыполнение функций\n"
                        "a. Функция 16\n"
-                       "Вывести номера тех строк массива, в которых есть хотя бы один элемент, равный 10.\n"
+                       "Вывести номера тех строк массива, в которых есть хотя "
+                       "бы один элемент, равный 10.\n"
                        "b. Функция 18\n"
                        "Поменять местами первую и последнюю строку.\n"
                        "c. Функция 19\n"
                        "Поменять местами первый и последний столбец.\n"
                        "d. Функция 22\n"
-                       "Найти сумму всех четных элементов двумерного массива целых чисел.\n"
+                       "Найти сумму всех четных элементов двумерного массива "
+                       "целых чисел.\n"
                        "e. Функция 28\n"
-                       "Найти все неповторяющиеся элементы двумерного массива целых чисел.\n"
+                       "Найти все неповторяющиеся элементы двумерного массива "
+                       "целых чисел.\n"
                        "f. Назад\n"
                        "Выберите действие: ")
 
         match action:
             case "a":
-                res = matrix.function_16()
-                if res:
-                    print("Результат:", *res)
+                result = matrix.function_16()
+                if result:
+                    print("Результат:", *result)
                 else:
-                    print("Нет строк, в которых хотя бы один элемент равен 10.")
+                    print("Нет строк, в которых хотя "
+                          "бы один элемент равен 10.")
             case "b":
                 matrix.function_18()
                 print("Результат:")
@@ -114,9 +123,9 @@ def functions_menu():
             case "d":
                 print("Результат:", matrix.function_22())
             case "e":
-                res = matrix.function_28()
-                if res:
-                    print("Уникальные числа:", *res)
+                result = matrix.function_28()
+                if result:
+                    print("Уникальные числа:", *result)
                 else:
                     print("Нет уникальных чисел")
             case "f":
