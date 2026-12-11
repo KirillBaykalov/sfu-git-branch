@@ -6,7 +6,8 @@ matrix: Matrix = None
 def main_menu():
     global matrix
 
-    while True:
+    program_running = True
+    while program_running:
         action = input("\n1. Ввод размера массива\n"
                     "2. Создание массива\n"
                     "3. Просмотр созданного массива\n"
@@ -38,7 +39,7 @@ def main_menu():
                     continue
                 functions_menu()
             case "5":
-                break
+                program_running = False
             case _:
                 print("Введено некорректное действие")
 
@@ -65,7 +66,8 @@ def input_array():
 def create_menu():
     global matrix
 
-    while True:
+    menu_choosing = True
+    while menu_choosing:
         action = input("\nСоздание массива\n"
                        "1. Вручную\n"
                        "2. Автоматически\n"
@@ -80,13 +82,14 @@ def create_menu():
                 matrix.fill_random()
                 print("Массив заполнен")
             case "3":
-                break
+                menu_choosing = False
             case _:
                 print("Введено некорректное действие")
 
 
 def functions_menu():
-    while True:
+    functions_choosing = True
+    while functions_choosing:
         action = input("\nВыполнение функций\n"
                        "a. Функция 16\n"
                        "Вывести номера тех строк массива, в которых есть хотя "
@@ -129,6 +132,6 @@ def functions_menu():
                 else:
                     print("Нет уникальных чисел")
             case "f":
-                break
+                functions_choosing = False
             case _:
                 print("Введено некорректное действие")
