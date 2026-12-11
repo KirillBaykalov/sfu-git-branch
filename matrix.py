@@ -6,6 +6,9 @@ class Matrix:
         if width <= 0 or height <= 0:
             raise ValueError("Размер матрицы не может быть "
                              "отрицательным или нулевым")
+        if width > 50 or height > 50:
+            raise ValueError("Количество строк и столбцов массива "
+                             "не может быть больше 50")
 
         self._width = width
         self._height = height
